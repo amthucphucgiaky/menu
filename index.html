@@ -2,36 +2,89 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biểu mẫu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Biểu mẫu đặt món</title>
   <style>
     * {
       box-sizing: border-box;
-    }
-    html, body {
       margin: 0;
       padding: 0;
+    }
+    html, body {
       width: 100%;
-      min-height: 100vh;
+      height: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
-    .jotform-wrapper {
-      width: 100vw;
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 0;
+    /* Thanh thông báo & nút dự phòng phía trên */
+    .fallback-bar {
+      background-color: #fff8e6;
+      border-bottom: 1px solid #ffe58f;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #595959;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    /* Ép iframe bên trong Jotform mở rộng hết chiều ngang */
-    .jotform-wrapper iframe {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100% !important;
+    .fallback-btn {
+      background-color: #ff6b00;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    /* Vùng chứa iframe full màn hình */
+    .iframe-wrapper {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 44px);
+      min-height: 600px;
+    }
+    .loading-text {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #888;
+      font-size: 15px;
+      z-index: 1;
+      text-align: center;
+    }
+    iframe {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: transparent;
     }
   </style>
 </head>
 <body>
-  <div class="jotform-wrapper">
-    <script type="text/javascript" src="https://form.jotform.com/jsform/263398920112457"></script>
+  <!-- Thanh hỗ trợ nếu khách mở bằng Zalo/mạng FPT bị chậm -->
+  <div class="fallback-bar">
+    <span>Nếu trang tải chậm hoặc trắng màn hình:</span>
+    <a class="fallback-btn" href="https://form.jotform.com/263398920112457" target="_blank" rel="noopener">Mở trực tiếp Biểu mẫu</a>
+  </div>
+
+  <div class="iframe-wrapper">
+    <div class="loading-text">Đang tải thực đơn, vui lòng chờ giây lát...</div>
+    <iframe
+      id="JotFormIFrame-263398920112457"
+      title="Biểu mẫu đặt món"
+      src="https://form.jotform.com/263398920112457"
+      allow="geolocation; microphone; camera; fullscreen"
+      allowtransparency="true"
+      scrolling="yes">
+    </iframe>
   </div>
 </body>
 </html>
